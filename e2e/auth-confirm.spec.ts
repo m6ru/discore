@@ -9,7 +9,7 @@ test("the email confirmation link signs a new player in, once", async ({ page })
 
   await page.goto(link);
   await page.waitForURL("/");
-  await expect(page.getByText("Tere, Confy")).toBeVisible();
+  await expect(page.getByText("Hello, Confy")).toBeVisible();
 
   // A used link explains itself instead of showing an auth error.
   await page.context().clearCookies();

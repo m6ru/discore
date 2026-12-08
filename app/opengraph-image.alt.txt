@@ -1,1 +1,1 @@
-discbook: the disc golf scorebook
+discTable: the disc golf scorecard

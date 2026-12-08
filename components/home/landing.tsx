@@ -109,14 +109,14 @@ async function LandingStart() {
   );
 }
 
-/** Signed-out `/`: what discbook is, an example card, and a way to start without an account. */
+/** Signed-out `/`: what discTable is, an example card, and a way to start without an account. */
 export function LandingPage() {
   return (
     <>
       <div className="bg-primary text-primary-foreground">
         <div className="mx-auto w-full max-w-3xl px-4 pb-[92px] sm:px-8">
           <header className="flex min-h-11 items-center justify-between gap-3">
-            <p className="font-display text-xl font-bold tracking-tight">discbook</p>
+            <p className="font-display text-xl font-bold tracking-tight">discTable</p>
             <Link href="/auth" className="flex min-h-11 items-center text-[15px] font-bold">
               Sign in
             </Link>
@@ -126,7 +126,7 @@ export function LandingPage() {
               Score your round. Sign up later.
             </h1>
             <p className="text-[17px] leading-normal text-primary-foreground/80">
-              The disc golf scorebook for you and your friends, 180+ courses.
+              The disc golf scorecard for you and your friends, 180+ courses.
             </p>
           </div>
         </div>

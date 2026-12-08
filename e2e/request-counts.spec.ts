@@ -49,7 +49,7 @@ test("request counts per action", async ({ page, browser }) => {
 
   await measure("open Home (empty)", async () => {
     await page.goto("/");
-    await expect(page.getByText(/Tere/)).toBeVisible();
+    await expect(page.getByText(/Hello/)).toBeVisible();
   });
   await page.goto(`/courses/${COURSE.slug}`);
   await measure("tap layout → draft", async () => {
