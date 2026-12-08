@@ -23,5 +23,5 @@ test("a player who forgot the password can set a new one from the email link", a
   await page.getByLabel("Email").fill(user.email);
   await page.getByLabel("Password").fill("brand-new-pass-1");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByText(`Tere, ${user.firstName}`)).toBeVisible();
+  await expect(page.getByText(`Hello, ${user.firstName}`)).toBeVisible();
 });

@@ -1,6 +1,6 @@
 /**
- * Renders the app icon ("db", short for discbook, on forest; the phone writes
- * discbook under it) to the PNGs browsers and phones ask for, and the share image chat apps show
+ * Renders the app icon (a small scorecard table on forest; the phone writes
+ * discTable under it) to the PNGs browsers and phones ask for, and the share image chat apps show
  * for a link (app/opengraph-image.png). Run after changing the design:
  *
  *   npx tsx scripts/generate-icons.ts
@@ -29,39 +29,41 @@ const FILES: IconFile[] = [
   { path: "public/icons/maskable-512.png", size: 512, radius: 0, markScale: 0.78 },
 ];
 
-/** "db" on every icon (owner, 2026-11-24): bold at home-screen size, still two letters in a tab. */
+/**
+ * Two players × three holes in the scorecard's tall cells: par, birdie, par /
+ * par, par, double (owner, 2026-12-08: "2e"). The same table fills in on the splash.
+ */
+const TABLE_CELLS = ["#fafaf6", "#c9e36a", "#fafaf6", "#fafaf6", "#fafaf6", "#d4b496"];
+
 function iconHtml({ size, radius, markScale }: IconFile): string {
   const u = (size / 120) * markScale; // the canvas design is drawn at 120 px
-  const fontSize = 72 * u;
   return `<!doctype html><html><head>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=block">
 <style>
 html,body{margin:0;background:transparent}
 .icon{width:${size}px;height:${size}px;border-radius:${radius * size}px;background:${FOREST};
   display:flex;align-items:center;justify-content:center;overflow:hidden}
-.mark{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:${fontSize}px;letter-spacing:-.03em;
-  line-height:1;color:#fafaf6;transform:translateY(-3%)}
+.table{display:grid;grid-template-columns:repeat(3,${20 * u}px);gap:${6 * u}px}
+.table span{height:${30 * u}px;border-radius:${3 * u}px}
 </style></head><body>
-<div class="icon"><span class="mark">db</span></div></body></html>`;
+<div class="icon"><div class="table">${TABLE_CELLS.map((c) => `<span style="background:${c}"></span>`).join("")}</div></div></body></html>`;
 }
 
-/** 1200 × 630: the wordmark and the splash's score cells, with the tagline. */
+/** 1200 × 630: the wordmark and the icon's table, with the tagline. */
 function shareImageHtml(): string {
   return `<!doctype html><html><head>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@600&family=Manrope:wght@500&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Manrope:wght@500&display=block">
 <style>
 html,body{margin:0}
 .card{width:1200px;height:630px;background:${FOREST};color:#fafaf6;box-sizing:border-box;padding:0 104px;
   display:flex;flex-direction:column;justify-content:center}
 .word{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:132px;letter-spacing:-.03em;line-height:1}
-.cells{display:flex;gap:14px;margin-top:40px}
-.cell{width:56px;height:84px;border-radius:8px;display:flex;align-items:center;justify-content:center;
-  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:38px;color:#141814}
+.cells{display:grid;grid-template-columns:repeat(3,40px);gap:12px;margin-top:40px}
+.cells span{height:60px;border-radius:6px}
 .line{font-family:Manrope,sans-serif;font-weight:500;font-size:44px;line-height:1.3;margin-top:48px;color:rgba(250,250,246,.82)}
 </style></head><body>
-<div class="card"><div class="word">discbook</div>
-<div class="cells"><span class="cell" style="background:#fafaf6">3</span><span class="cell" style="background:#c9e36a">2</span><span class="cell" style="background:#ffe566">1</span></div>
-<div class="line">The disc golf scorebook.</div></div></body></html>`;
+<div class="card"><div class="word">discTable</div>
+<div class="cells">${TABLE_CELLS.map((c) => `<span style="background:${c}"></span>`).join("")}</div>
+<div class="line">The disc golf scorecard.</div></div></body></html>`;
 }
 
 async function main() {

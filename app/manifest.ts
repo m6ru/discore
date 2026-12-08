@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "discbook",
-    short_name: "discbook",
+    name: "discTable",
+    short_name: "discTable",
     start_url: "/",
     display: "standalone",
     background_color: "#1d3a2c",

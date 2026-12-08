@@ -113,9 +113,10 @@
   }
 }
 
-/* First-open splash (components/layout/splash.tsx), about 1.8 s: the cells
-   pop in one by one, a short hold, then a soft fade (owner: under a second
-   felt abrupt). It never takes taps. */
+/* First-open splash (components/layout/splash.tsx), about 1.8 s: six faint
+   slots fill one after another, top row then bottom row, like loading; a
+   short hold, then a soft fade (owner: under a second felt abrupt). It never
+   takes taps. */
 .splash {
   @apply pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-primary text-primary-foreground;
   animation: splash-out 350ms ease-in 1450ms forwards;
@@ -124,20 +125,27 @@ html[data-splash="seen"] .splash {
   display: none;
 }
 .splash-cell {
-  /* The scorecard's 20 × 30 cell at 1.5×. */
-  @apply flex h-[45px] w-[30px] items-center justify-center rounded-[4px];
-  animation: splash-cell-in 260ms ease-out both;
+  /* The icon's 20 × 30 cell at 1.5×: an empty slot that the colour fills. */
+  @apply h-[45px] w-[30px] overflow-hidden rounded-[4px] bg-primary-foreground/10;
 }
-.splash-cell:nth-child(1) { animation-delay: 250ms; }
-.splash-cell:nth-child(2) { animation-delay: 500ms; }
-.splash-cell:nth-child(3) { animation-delay: 750ms; }
-@keyframes splash-cell-in {
-  from { opacity: 0; transform: scale(0.6); }
-  to { opacity: 1; transform: scale(1); }
+.splash-cell > span {
+  @apply block h-full w-full;
+  transform-origin: left;
+  animation: splash-cell-fill 240ms ease-out both;
+}
+.splash-cell:nth-child(1) > span { animation-delay: 200ms; }
+.splash-cell:nth-child(2) > span { animation-delay: 340ms; }
+.splash-cell:nth-child(3) > span { animation-delay: 480ms; }
+.splash-cell:nth-child(4) > span { animation-delay: 620ms; }
+.splash-cell:nth-child(5) > span { animation-delay: 760ms; }
+.splash-cell:nth-child(6) > span { animation-delay: 900ms; }
+@keyframes splash-cell-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 @keyframes splash-out {
   to { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .splash-cell { animation: none; }
+  .splash-cell > span { animation: none; }
 }
