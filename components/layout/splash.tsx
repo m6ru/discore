@@ -1,5 +1,5 @@
 /**
- * The wordmark over the icon's scorecard table, shown on a device's first open
+ * The icon's scorecard table with the wordmark under it, shown on a device's first open
  * only. The script runs before the first paint: a device that has seen it
  * gets `data-splash="seen"` on <html> and the CSS hides the splash, so a
  * returning player never sees a flash. Animation and timing live in
@@ -24,16 +24,16 @@ export function Splash() {
     <>
       <script dangerouslySetInnerHTML={{ __html: rememberScript }} />
       <div aria-hidden className="splash">
-        <span className="font-display text-[60px] font-bold leading-none tracking-[-0.03em]">
-          discTable
-        </span>
         {/* The icon's table (two players × three holes), filling in row by row. */}
-        <span className="mt-7 grid grid-cols-3 gap-[9px]">
+        <span className="grid grid-cols-3 gap-[9px]">
           {FILLS.map((fill, index) => (
             <span key={index} className="splash-cell">
               <span className={fill} />
             </span>
           ))}
+        </span>
+        <span className="mt-7 font-display text-[60px] font-bold leading-none tracking-[-0.03em]">
+          discTable
         </span>
       </div>
     </>
